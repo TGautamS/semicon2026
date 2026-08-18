@@ -149,7 +149,7 @@ noise (homomorphic filtering, long standard in SAR despeckling). Cost: 1,296
 parameters.
 
 **3. Re-parameterised depthwise convolutions.** During training each `3x3`
-depthwise convolution is a sum of six parallel branches — `3x3 + 1x1` + `identity + Sobel-x + Sobel-y + Laplacian.` Every branch is a linear convolution, so the sum is algebraically a **single** `3x3` kernel, and `model.fuse()` folds them together before inference. Verified **bit-exact** (`max|difference| = 0.0`; run `python -m src.models_sparcnet`). The extra training capacity and the explicit edge-preserving prior therefore cost **exactly nothing** at run time. The edge branches are zero-initialised, so training starts from a plain convolution and grows into them. Fusion happens automatically inside `inference.py`.
+depthwise convolution is a sum of six parallel branches — `3x3 + 1x1` + `identity + Sobel-x + Sobel-y + Laplacian.` Every branch is a linear convolution, so the sum is algebraically a **single** `3x3` kernel, and `model.fuse()` folds them together before inference. Verified **bit-exact** (`max|difference| = 0.0`; run `python -m src.models_sparcnet`). The extra training capacity and the explicit edge-preserving prior therefore cost **exactly nothing** at run time. The edge branches are zero-initialised, so training starts from a plain convolution and grows into them. Fusion happens automatically inside `run.py`.
 
 ### Configuration
 
