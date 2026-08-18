@@ -2,6 +2,8 @@
 
 KLA problem statement, Hackathon 2026 (SEMICON India).
 
+**Team Name - GolfMike**
+
 ## 1. Project and proposed solution
 
 Inspection optics deliver **noisy, half-resolution** frames, and the lost detail
