@@ -6,31 +6,16 @@ KLA problem statement, Hackathon 2026 (SEMICON India).
 
 ## 1. Project and proposed solution
 
-Inspection optics deliver **noisy, half-resolution** frames, and the lost detail
-reduces the reliability of every downstream computer-vision task. The task is to
-restore a degraded `128x128` grayscale image into a clean `256x256` one — joint
-denoising and `x2` super-resolution in a single pipeline. Three degradations are
-present in an undisclosed order: **multiplicative speckle noise, additive
-Gaussian noise, and downsampling**.
+Inspection optics deliver **noisy, half-resolution** frames, and the lost detail reduces the reliability of every downstream computer-vision task. The task is to restore a degraded `128x128` grayscale image into a clean `256x256` one — joint denoising and `x2` super-resolution in a single pipeline. Three degradations are present in an undisclosed order: **multiplicative speckle noise, additive Gaussian noise, and downsampling**.
 
 **Our proposed solution — SPARC-Net** (**SP**eckle-**A**ware **R**e-parameterised
 **C**onvolutional network).
 
-Rather than assume the degradation, we **measured** it from the supplied pairs.
-Fitting `var(residual) = σ_gauss² + σ_speckle² · x²` across all 3,200 training
-pairs recovered the exact forward model — `2x2` area-average downsampling,
-multiplicative speckle (σ ≈ 0.163) and additive Gaussian noise (σ ≈ 0.024). That
-fitted model then generates unlimited synthetic training pairs on the fly, so
-the network sees a fresh noise realisation at every step.
+Rather than assume the degradation, we **measured** it from the supplied pairs. Fitting `var(residual) = σ_gauss² + σ_speckle² · x²` across all 3,200 training pairs recovered the exact forward model — `2x2` area-average downsampling, multiplicative speckle (σ ≈ 0.163) and additive Gaussian noise (σ ≈ 0.024). That fitted model then generates unlimited synthetic training pairs on the fly, so the network sees a fresh noise realisation at every step.
 
-The network itself is a U-shaped NAFNet backbone with two additions of our own:
-a **statistical stem** that hands the network the local noise statistics
-directly, and **re-parameterised convolutions** that train with six parallel
-branches and fuse into a single `3x3` kernel for inference at zero cost.
+The network uses a U-shaped NAFNet backbone with three task-specific modifications: an efficient ×2 super-resolution head, a statistical stem that exposes local noise characteristics to the network, and re-parameterised convolutions that provide additional edge-aware training capacity while fusing into standard convolutions for efficient inference.
 
-A single feed-forward pass maps degraded input to clean output — no staged
-denoise-then-upscale, no iterative refinement — at **28.15 dB PSNR** and
-**515 images/s**.
+A single feed-forward pass maps degraded input to clean output — no staged denoise-then-upscale, no iterative refinement — at **28.15 dB PSNR** and **515 images/s**.
 
 ---
 
@@ -222,7 +207,9 @@ Reproduce the full comparison table:
 ```bash
 python tools/benchmark.py \
   --methods nearest bicubic bilinear \
-            weights/nafnet_best.pt weights/nafnet_large_best.pt \
+            weights/nafnet_best.pt \
+            weights/nafnet_large_best.pt \
+            weights/restormer_best.pt \
             weights/sparcnet_best.pt \
   --latency_dir data/Test_NoisyLR/NoisyLR \
   --out results/benchmark
