@@ -232,8 +232,8 @@ load and disk save.
 | **SPARC-Net (Proposed)** | 953,956 | 28.15 | 0.7594 | 0.2721 | **1.94** | **515** |
 
 **Reading the table**
-* Restormer achieves the highest restoration quality, while SPARC-Net provides the lowest steady-state latency among the learned models tested: 1.94 ms/image versus 2.25 ms/image for Restormer, while remaining competitive in PSNR, SSIM and LPIPS.
+* **Restormer** achieves the highest restoration quality, while SPARC-Net provides the lowest steady-state latency among the learned models tested: 1.94 ms/image versus 2.25 ms/image for Restormer, while remaining competitive in PSNR, SSIM and LPIPS.
 * **SPARC-Net matches NAFNet large's accuracy at 5.8x lower latency** (28.15 vs 28.18 dB, 1.94 vs 11.27 ms), and beats the NAFNet baseline on *both* axes at once. It has 3.3x more parameters than the baseline yet costs 3x less compute, because the U-shape puts capacity at low resolution where pixels are cheap.
-* * **The +3.47 dB over bilinear is the denoising contribution.** Interpolation handles the resolution half of the problem and nothing else, so the gap over the best classical method is attributable to noise removal.
-* * **Bilinear beats bicubic**, which is itself a noise signature: bicubic's sharpening kernel amplifies noise, while bilinear's smoothing suppresses it. Nearest-neighbour, which smooths nothing, is the floor.
+* **The +3.47 dB over bilinear is the denoising contribution.** Interpolation handles the resolution half of the problem and nothing else, so the gap over the best classical method is attributable to noise removal.
+* **Bilinear beats bicubic**, which is itself a noise signature: bicubic's sharpening kernel amplifies noise, while bilinear's smoothing suppresses it. Nearest-neighbour, which smooths nothing, is the floor.
 * **Scaling up did not help.** NAFNet large used 2.6x the parameters and 2x the latency for **+0.11 dB** — evidence the model was not capacity-limited, which is what pointed us at receptive field instead and produced SPARC-Net.
