@@ -91,7 +91,7 @@ Score a folder of already-restored images against ground truth instead. Note the
 input folder must be images that **have** ground truth — the test set does not:
 
 ```bash
-python inference.py \
+python run.py \
   --input_dir data/train/NoisyLR \
   --output_dir results/pred_train \
   --weights weights/sparcnet_best.pt
@@ -210,7 +210,7 @@ Restore a folder of degraded images (this is the standalone entry point — it
 takes an input directory and an output directory, and needs no configuration):
 
 ```bash
-python inference.py \
+python run.py \
   --input_dir data/Test_NoisyLR/NoisyLR \
   --output_dir results/restored \
   --weights weights/sparcnet_best.pt \
